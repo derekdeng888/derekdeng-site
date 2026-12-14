@@ -177,7 +177,7 @@ h1{font-size:min(34px,6.4vw)!important}
 /* click tracking: every shop link, the quiz button and the substack button carry data-track,
    data-product and data-quadrant. set TRACK_URL to an endpoint (e.g. a cloudflare worker route)
    to start logging clicks; until then this does nothing and shopmy still counts every bottle click. */
-(function(){var TRACK_URL='';document.addEventListener('click',function(e){var a=e.target.closest('[data-track]');if(!a||!TRACK_URL)return;try{navigator.sendBeacon(TRACK_URL,JSON.stringify({ev:a.dataset.track,product:a.dataset.product||'',quadrant:a.dataset.quadrant||'',location:a.dataset.location||'',page:'gift-guide',t:Date.now()}))}catch(_){}} ,true)})();
+(function(){var TRACK_URL='https://derekdeng.com/api/track';document.addEventListener('click',function(e){var a=e.target.closest('[data-track]');if(!a||!TRACK_URL)return;try{var p=JSON.stringify({ev:a.dataset.track,product:a.dataset.product||'',quadrant:a.dataset.quadrant||'',location:a.dataset.location||'',page:'gift-guide',t:Date.now()});if(!(navigator.sendBeacon&&navigator.sendBeacon(TRACK_URL,p)))fetch(TRACK_URL,{method:'POST',body:p,keepalive:true,mode:'no-cors'})}catch(_){}} ,true)})();
 </script>
 </body>
 </html>
